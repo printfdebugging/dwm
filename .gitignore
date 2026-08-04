@@ -1,11 +1,18 @@
-/.cache
-/.vscode
-/build
-/install
-/obj
-/.clangd
-/tags
-/dwm
-/compile_commands.json
+# PERF
 /perf.data
 /perf.data.old
+
+# CMake
+/build
+/install
+
+# IDE/LSP
+/.cache
+/.vscode
+/.clangd
+/compile_commands.json
+
+# MISC
+/obj
+/dwm
+/tags
