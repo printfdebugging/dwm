@@ -1,0 +1,11 @@
+/.cache
+/.vscode
+/build
+/install
+/obj
+/.clangd
+/tags
+/dwm
+/compile_commands.json
+/perf.data
+/perf.data.old
