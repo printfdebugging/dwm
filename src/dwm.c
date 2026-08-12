@@ -331,6 +331,7 @@ static void unmapnotify(XEvent *e);
 static void updatebarpos(Monitor *m);
 static void updatebars(void);
 static void updateclientlist(void);
+static void updatedialog(Client *c);
 static int updategeom(void);
 static void updatenumlockmask(void);
 static void updatesizehints(Client *c);
@@ -1545,9 +1546,8 @@ void manage(Window w, XWindowAttributes *wa)
 
    c      = ecalloc(1, sizeof(Client));
    c->win = w;
-   /* The client has a monitor from the start, so the calls below can already read its
-    * geometry. A window that maps while it is fullscreen is resized to that monitor by
-    * updatewindowtype. The transient hint and the rules settle the final monitor. */
+   /* The client has a monitor from the start, so anything below can already read its
+    * geometry. The transient hint and the rules settle the final monitor. */
    c->mon = selmon;
    c->pid = winpid(w);
    /* geometry */
@@ -1558,7 +1558,10 @@ void manage(Window w, XWindowAttributes *wa)
    c->oldbw       = wa->border_width;
 
    updatetitle(c);
-   updatewindowtype(c);
+   /* The dialog type is known before the rules are applied below. The rest of the
+    * window state, fullscreen included, is applied by updatewindowtype further down,
+    * once the client carries its final monitor, border width and float state. */
+   updatedialog(c);
    if (XGetTransientForHint(dpy, w, &trans) && (t = wintoclient(trans)))
    {
       c->mon  = t->mon;
@@ -2563,6 +2566,15 @@ void updateclientlist(void)
          XChangeProperty(dpy, root, netatom[NetClientList], XA_WINDOW, 32, PropModeAppend, (unsigned char *) &(c->win), 1);
 }
 
+void updatedialog(Client *c)
+{
+   if (getatomprop(c, netatom[NetWMWindowType]) == netatom[NetWMWindowTypeDialog])
+   {
+      c->isfloating = 1;
+      c->isdialog   = 1;
+   }
+}
+
 int updategeom(void)
 {
    int dirty = 0;
@@ -2865,15 +2877,10 @@ void updatetitle(Client *c)
 void updatewindowtype(Client *c)
 {
    Atom state = getatomprop(c, netatom[NetWMState]);
-   Atom wtype = getatomprop(c, netatom[NetWMWindowType]);
 
    if (state == netatom[NetWMFullscreen])
       setfullscreen(c, 1);
-   if (wtype == netatom[NetWMWindowTypeDialog])
-   {
-      c->isfloating = 1;
-      c->isdialog   = 1;
-   }
+   updatedialog(c);
 }
 
 void updatewmhints(Client *c)
