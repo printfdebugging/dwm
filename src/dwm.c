@@ -1545,6 +1545,10 @@ void manage(Window w, XWindowAttributes *wa)
 
    c      = ecalloc(1, sizeof(Client));
    c->win = w;
+   /* The client has a monitor from the start, so the calls below can already read its
+    * geometry. A window that maps while it is fullscreen is resized to that monitor by
+    * updatewindowtype. The transient hint and the rules settle the final monitor. */
+   c->mon = selmon;
    c->pid = winpid(w);
    /* geometry */
    c->x = c->oldx = wa->x;
