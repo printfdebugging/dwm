@@ -452,6 +452,7 @@ static const Rule rules[] = {
     { "chromium",            NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Chromium",            NULL,                 "pop-up", NULL,              1 << 3, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
     { "brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "coda-qt",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Gtimelog",            NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
