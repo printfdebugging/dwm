@@ -448,11 +448,12 @@ static const Rule rules[] = {
     { "okular",              NULL,                 NULL,     NULL,              1 << 2, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Okular",              NULL,                 NULL,     NULL,              1 << 2, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
 
+    { NULL,                  "chromium",           NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+	 { NULL,                  "brave-browser",      NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+	 { NULL,                  "coda-qt",            NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+
     { "Chromium",            NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "chromium",            NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Chromium",            NULL,                 "pop-up", NULL,              1 << 3, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
-    { "brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "coda-qt",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Gtimelog",            NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
