@@ -416,9 +416,9 @@ static const unsigned int systrayspacing = 2;   /* systray spacing */
 static const int systraypinningfailfirst = 1;   /* 1: if pinning fails, display systray on the first monitor, False: display systray on the last monitor*/
 static const int showsystray             = 1;   /* 0 means no systray */
 static const int topbar                  = 0;   /* 0 means bottom bar */
-static const int vertpad                 = 10;  /* vertical padding of bar */
-static const int sidepad                 = 200; /* horizontal padding of bar */
-static const char *fonts[]               = { "Iosevka Nerd Font:size=13:style=Regular" };
+static const int vertpad                 = 00;  /* vertical padding of bar */
+static const int sidepad                 = 000; /* horizontal padding of bar */
+static const char *fonts[]               = { "Lilex Nerd Font:size=13:style=Regular" };
 static const char col_gray1[]            = "#21242b";
 static const char col_gray2[]            = "#444444";
 static const char col_gray3[]            = "#bbbbbb";
