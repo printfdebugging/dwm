@@ -485,6 +485,7 @@ static const Rule rules[] = {
     { NULL,                  NULL,                 NULL,     "OpenGL",          0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
     { NULL,                  NULL,                 NULL,     "FLOATING WINDOW", 0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
     { NULL,                  NULL,                 NULL,     "floating",        0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 NULL,     "GLFWwindow",        0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
 
     { "pavucontrol",         NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
     { NULL,                  NULL,                 NULL,     "Event Tester",    0,      0, 0, 1,  -1, FLOATING_BORDER_DEFAULTS}, /* xev */
