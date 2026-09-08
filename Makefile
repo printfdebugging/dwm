@@ -31,7 +31,8 @@ LDFLAGS = -L/usr/X11R6/lib \
 		  -lXft \
 		  -lX11-xcb \
 		  -lxcb \
-		  -lxcb-res
+		  -lxcb-res \
+		  -lXrender
 
 
 CFILES = $(shell find $(SRCDIR) -name '*.c')
