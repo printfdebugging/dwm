@@ -564,7 +564,7 @@ static const Key keys[] = {
    { MODKEY, XK_space, zoom, { 0 } },
    { MODKEY | ShiftMask, XK_space, togglefloating, { 0 } },
    { MODKEY, XK_f, togglefullscr, { 0 } },
-   { MODKEY, XK_0, view, { .ui = ~0 } },
+   { MODKEY, XK_0, togglepreviewallwin, { 0 } },
    { MODKEY | ShiftMask, XK_0, tag, { .ui = ~0 } },
    { MODKEY, XK_comma, focusmon, { .i = -1 } },
    { MODKEY, XK_period, focusmon, { .i = +1 } },
@@ -586,7 +586,6 @@ static const Key keys[] = {
    { MODKEY | ControlMask, XK_p, spawn, SHCMD("m-c-p") },
    { MODKEY, XK_slash, spawn, SHCMD("lock") },
    { MODKEY | ShiftMask, XK_q, quit, { 0 } },
-   { MODKEY, XK_r, togglepreviewallwin, { 0 } },
 
    TAGKEYS(XK_1, 0)
        TAGKEYS(XK_2, 1)
@@ -3286,7 +3285,7 @@ void togglepreviewallwin()
                }
             }
          }
-         else if (keysym == XK_r || keysym == XK_Escape)
+         else if (keysym == XK_0 || keysym == XK_Escape)
          { /* The key that opened the preview closes it again, on the tag it was opened from. */
             previewallwin = 0;
          }
