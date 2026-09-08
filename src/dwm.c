@@ -3289,6 +3289,10 @@ void togglepreviewallwin()
          { /* The key that opened the preview closes it again, on the tag it was opened from. */
             previewallwin = 0;
          }
+         else if (keysym == XK_q)
+         { /* A window is closed from the real layout, so the preview keeps this press and
+              stays up. */
+         }
          else
          { /* Any other key belongs to a dwm binding, so close the preview and keep the
               press for the binding to run once the real windows are back. */
