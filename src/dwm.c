@@ -3231,6 +3231,11 @@ void togglepreviewallwin()
    XEvent pendingkey;
    int havependingkey = 0;
 
+   /* Only the combinations in keys are grabbed on the root window, so plain Escape,
+      Return, j and k arrive at whichever window holds the input focus. Take the whole
+      keyboard for as long as the preview is up, and every press comes here. */
+   XGrabKeyboard(dpy, root, True, GrabModeAsync, GrabModeAsync, CurrentTime);
+
    while (previewallwin)
    {
       XNextEvent(dpy, &event);
@@ -3293,6 +3298,10 @@ void togglepreviewallwin()
          { /* A window is closed from the real layout, so the preview keeps this press and
               stays up. */
          }
+         else if (IsModifierKey(keysym))
+         { /* Holding or tapping a modifier on its own leaves the preview as it is, so the
+              modifier that opened it can be let go and taken again. */
+         }
          else
          { /* Any other key belongs to a dwm binding, so close the preview and keep the
               press for the binding to run once the real windows are back. */
@@ -3325,6 +3334,8 @@ void togglepreviewallwin()
          }
       }
    }
+   XUngrabKeyboard(dpy, CurrentTime);
+
    for (c = selmon->clients; c; c = c->next)
    { /* Restore all windows when exiting */
       XUnmapWindow(dpy, c->pre.win);
