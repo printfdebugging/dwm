@@ -3194,7 +3194,7 @@ void togglepreviewallwin()
 
    previewallwin = 1; /* Enable preview mode */
    Monitor *m    = selmon;
-   Client *c, *focus_c = NULL;
+   Client *c, *focus_c = selmon->sel;
    unsigned int n = 0;
 
    for (c = m->clients; c; c = c->next, n++)
@@ -3243,10 +3243,9 @@ void togglepreviewallwin()
             {
                if (event.xbutton.window == c->pre.win)
                {
-                  previewallwin                   = 0;
-                  selmon->tagset[selmon->seltags] = c->tags;
-                  focus(c);
-                  arrange(selmon); /* Ensure layout updates correctly */
+                  previewallwin         = 0;
+                  m->tagset[m->seltags] = c->tags;
+                  focus_c               = c;
                   break;
                }
             }
@@ -3274,23 +3273,17 @@ void togglepreviewallwin()
          }
          else if (keysym == XK_Return)
          {
-            previewallwin           = 0;
-            Client *selected_client = NULL;
-            int idx                 = 0;
+            int idx = 0;
 
+            previewallwin = 0;
             for (c = m->clients; c; c = c->next, idx++)
             {
                if (idx == selected_idx)
                {
-                  selected_client = c;
+                  m->tagset[m->seltags] = c->tags;
+                  focus_c               = c;
                   break;
                }
-            }
-            if (selected_client)
-            {
-               selmon->tagset[selmon->seltags] = selected_client->tags;
-               focus(selected_client);
-               arrange(selmon);
             }
          }
          else if (keysym == XK_r || keysym == XK_Escape)
