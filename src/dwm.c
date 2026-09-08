@@ -464,6 +464,7 @@ static const Rule rules[] = {
 
     { "Thunar",              NULL,                 NULL,     NULL,              1 << 1, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "thunar",              NULL,                 NULL,     NULL,              1 << 1, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "dolphin",              NULL,                 NULL,     NULL,              1 << 1, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "okular",              NULL,                 NULL,     NULL,              1 << 2, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Okular",              NULL,                 NULL,     NULL,              1 << 2, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
 
