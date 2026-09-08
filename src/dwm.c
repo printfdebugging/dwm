@@ -3229,6 +3229,8 @@ void togglepreviewallwin()
    }
 
    int selected_idx = 0;
+   XEvent pendingkey;
+   int havependingkey = 0;
 
    while (previewallwin)
    {
@@ -3252,7 +3254,9 @@ void togglepreviewallwin()
       }
       if (event.type == KeyPress)
       {
-         if (event.xkey.keycode == XKeysymToKeycode(dpy, XK_j))
+         KeySym keysym = XKeycodeToKeysym(dpy, (KeyCode) event.xkey.keycode, 0);
+
+         if (keysym == XK_j)
          {
             if (selected_idx < n - 1)
             {
@@ -3260,7 +3264,7 @@ void togglepreviewallwin()
             }
             highlightwindow(selected_idx, m);
          }
-         if (event.xkey.keycode == XKeysymToKeycode(dpy, XK_k))
+         else if (keysym == XK_k)
          {
             if (selected_idx > 0)
             {
@@ -3268,7 +3272,7 @@ void togglepreviewallwin()
             }
             highlightwindow(selected_idx, m);
          }
-         if (event.xkey.keycode == XKeysymToKeycode(dpy, XK_Return))
+         else if (keysym == XK_Return)
          {
             previewallwin           = 0;
             Client *selected_client = NULL;
@@ -3289,26 +3293,16 @@ void togglepreviewallwin()
                arrange(selmon);
             }
          }
-         if (event.xkey.keycode == XKeysymToKeycode(dpy, XK_r))
-         {
-            previewallwin           = 0;
-            Client *selected_client = NULL;
-            int idx                 = 0;
-
-            for (c = m->clients; c; c = c->next, idx++)
-            {
-               if (idx == selected_idx)
-               {
-                  selected_client = c;
-                  break;
-               }
-            }
-            if (selected_client)
-            {
-               selmon->tagset[selmon->seltags] = selected_client->tags;
-               focus(selected_client);
-               arrange(selmon);
-            }
+         else if (keysym == XK_r || keysym == XK_Escape)
+         { /* The key that opened the preview closes it again, on the tag it was opened from. */
+            previewallwin = 0;
+         }
+         else
+         { /* Any other key belongs to a dwm binding, so close the preview and keep the
+              press for the binding to run once the real windows are back. */
+            previewallwin  = 0;
+            pendingkey     = event;
+            havependingkey = 1;
          }
       }
 
@@ -3346,6 +3340,9 @@ void togglepreviewallwin()
    }
    arrange(m);
    focus(focus_c);
+
+   if (havependingkey)
+      keypress(&pendingkey);
 }
 
 void highlightwindow(int idx, Monitor *m)
