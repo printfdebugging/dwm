@@ -109,6 +109,10 @@ enum
    NetActiveWindow,
    NetWMWindowType,
    NetWMWindowTypeDialog,
+   NetWMWindowTypeUtility,
+   NetWMWindowTypeSplash,
+   NetWMWindowTypeToolbar,
+   NetWMWindowTypeMenu,
    NetClientList,
    NetLast
 }; /* EWMH atoms */
@@ -470,23 +474,24 @@ static const Rule rules[] = {
 
     { NULL,                  "chromium",           NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
 	 { NULL,                  "brave-browser",      NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-	 { NULL,                  "coda-qt",            NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+	 { NULL,                  "coda-qt",            NULL,     NULL,              1 << 4, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
 
     { "Chromium",            NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "Chromium",            NULL,                 "pop-up", NULL,              1 << 3, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
     { "Brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Gtimelog",            NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "org.squidowl.halloy", NULL,                 NULL,     NULL,              1 << 6, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "timelog",             NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "org.squidowl.halloy", NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Mattermost",          NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "mattermost-desktop",  NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "Element",             NULL,                 NULL,     NULL,              1 << 2, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "Element",             NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { NULL,                  "alarm-clock-applet", NULL,     NULL,              1 << 8, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
     { NULL,                  "Devtools",           NULL,     NULL,              1 << 3, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
     { NULL,                  "devtools",           NULL,     NULL,              1 << 3, 0, 0, -1, 1 , FLOATING_BORDER_DEFAULTS},
 
     { "org.remmina.Remmina", NULL,                 NULL,     NULL,              1 << 6, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "org.kde.krdc",        NULL,                 NULL,     NULL,              1 << 6, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "virt-manager",        NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Virt-manager",        NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "thunderbird",         NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
@@ -508,7 +513,25 @@ static const Rule rules[] = {
     { NULL,                  NULL,                 NULL,     "GLFWwindow",        0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
 
     { "pavucontrol",         NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
-    { NULL,                  NULL,                 NULL,     "Event Tester",    0,      0, 0, 1,  -1, FLOATING_BORDER_DEFAULTS}, /* xev */
+    { NULL,                  "DTA",                NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  "copyq",              NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  "pinentry",           NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Arandr",              NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Blueman-manager",     NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Gpick",               NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Kruler",              NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "MessageWin",          NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Sxiv",                NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Tor Browser",         NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "Wpa_gui",             NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "veromix",             NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { "xtightvncviewer",     NULL,                 NULL,     NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 NULL,     "Roots",           0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 NULL,     "roots",           0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 "AlarmWindow", NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 "ConfigManager", NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 "pop-up", NULL,              0,      1, 0, 0,  -1, FLOATING_BORDER_DEFAULTS},
+    { NULL,                  NULL,                 NULL,     "Event Tester",    0,      1, 0, 1,  -1, FLOATING_BORDER_DEFAULTS}, /* xev */
 };
 
 /* clang-format on */
@@ -547,6 +570,13 @@ static char dmenumon[2] =
     "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", NULL };
 static const char *termcmd[]  = { "st", NULL };
+
+/* The systray reads the XEmbed protocol, and many Electron and Qt programs offer their icon only
+ * as a StatusNotifierItem on the session bus, which snixembed hands to the tray as an XEmbed icon.
+ * kded6 asks for the same watcher name and draws the icons nowhere, so snixembed takes the name
+ * first and --fork returns once it holds it. kded6 still runs, because it announces new drives. */
+static const Arg autostart = SHCMD("pgrep -x snixembed >/dev/null || snixembed --fork; "
+                                   "pgrep -x kded6 >/dev/null || kded6 &");
 
 static const Key keys[] = {
    /* modifier                     key        function        argument */
@@ -2232,6 +2262,14 @@ void setup(void)
    netatom[NetWMWindowType] = XInternAtom(dpy, "_NET_WM_WINDOW_TYPE", False);
    netatom[NetWMWindowTypeDialog] =
        XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_DIALOG", False);
+   netatom[NetWMWindowTypeUtility] =
+       XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_UTILITY", False);
+   netatom[NetWMWindowTypeSplash] =
+       XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_SPLASH", False);
+   netatom[NetWMWindowTypeToolbar] =
+       XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_TOOLBAR", False);
+   netatom[NetWMWindowTypeMenu] =
+       XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_MENU", False);
    netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False);
    xatom[Manager]         = XInternAtom(dpy, "MANAGER", False);
    xatom[Xembed]          = XInternAtom(dpy, "_XEMBED", False);
@@ -2591,7 +2629,13 @@ void updateclientlist(void)
 
 void updatedialog(Client *c)
 {
-   if (getatomprop(c, netatom[NetWMWindowType]) == netatom[NetWMWindowTypeDialog])
+   Atom type = getatomprop(c, netatom[NetWMWindowType]);
+
+   /* Anything that is not an ordinary window came asking for a size of its own, so it floats at
+    * that size, as a dialog does. */
+   if (type == netatom[NetWMWindowTypeDialog] || type == netatom[NetWMWindowTypeUtility] ||
+       type == netatom[NetWMWindowTypeSplash] || type == netatom[NetWMWindowTypeToolbar] ||
+       type == netatom[NetWMWindowTypeMenu])
    {
       c->isfloating = 1;
       c->isdialog   = 1;
@@ -3511,6 +3555,7 @@ int main(int argc, char *argv[])
       die("pledge");
 #endif /* __OpenBSD__ */
    scan();
+   spawn(&autostart);
    run();
    cleanup();
    XCloseDisplay(dpy);
