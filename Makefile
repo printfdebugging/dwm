@@ -1,5 +1,5 @@
 VERSION 	= 6.5
-PREFIX 		= $(HOME)/.local
+PREFIX 		= /usr/local
 MANPREFIX 	= $(PREFIX)/share/man
 
 
