@@ -480,7 +480,7 @@ static const Rule rules[] = {
     { "Brave-browser",       NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Gtimelog",            NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
-    { "timelog",             NULL,                 NULL,     NULL,              1 << 7, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
+    { "timelog",             NULL,                 NULL,     NULL,              1 << 7, 1, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "org.squidowl.halloy", NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "firefox",             NULL,                 NULL,     NULL,              1 << 3, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
     { "Mattermost",          NULL,                 NULL,     NULL,              1 << 8, 0, 0, -1, 0 , FLOATING_BORDER_DEFAULTS},
