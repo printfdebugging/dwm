@@ -292,6 +292,7 @@ static void focus(Client *c);
 static void focusin(XEvent *e);
 static void focusmon(const Arg *arg);
 static void focusstack(const Arg *arg);
+static void focusstartmon(void);
 static Atom getatomprop(Client *c, Atom prop);
 static int getrootptr(int *x, int *y);
 static long getstate(Window w);
@@ -439,6 +440,7 @@ static const unsigned int systrayspacing = 2;   /* systray spacing */
 static const int systraypinningfailfirst = 1;   /* 1: if pinning fails, display systray on the first monitor, False: display systray on the last monitor*/
 static const int showsystray             = 1;   /* 0 means no systray */
 static const int topbar                  = 0;   /* 0 means bottom bar */
+static const int startmon                = 1;   /* monitor focused at startup, the first one if it is missing */
 static const int vertpad                 = 00;  /* vertical padding of bar */
 static const int sidepad                 = 000; /* horizontal padding of bar */
 static const char *fonts[]               = { "Lilex Nerd Font:size=13:style=Regular" };
@@ -1393,6 +1395,17 @@ void focusmon(const Arg *arg)
    focus(NULL);
 }
 
+void focusstartmon(void)
+{
+   Monitor *m;
+
+   for (m = mons; m && m->num != startmon; m = m->next);
+   if (!m)
+      return;
+   selmon = m;
+   XWarpPointer(dpy, None, root, 0, 0, 0, 0, m->mx + m->mw / 2, m->my + m->mh / 2);
+}
+
 void focusstack(const Arg *arg)
 {
    Client *c = NULL, *i;
@@ -2305,6 +2318,7 @@ void setup(void)
    XChangeWindowAttributes(dpy, root, CWEventMask | CWCursor, &wa);
    XSelectInput(dpy, root, wa.event_mask);
    grabkeys();
+   focusstartmon();
    focus(NULL);
 }
 
