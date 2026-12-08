@@ -14,7 +14,6 @@ CFLAGS = -O3 \
 			-pedantic \
 			-Wall \
 			-Wno-deprecated-declarations \
-			-Os \
 			-I$(INCDIR) \
 			-I/usr/X11R6/include \
 			-I/usr/include/freetype2 \
